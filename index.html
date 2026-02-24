@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ananta by the Hill | Premium Dining in Jharkhand</title>
+    <meta name="description"
+        content="Ananta by the Hill — an elevated fine-dining experience nestled in the scenic hilltops of Jharkhand. Authentic cuisine, world-class ambiance.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ─── RESET & BASE ──────────────────────────────── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #dfc276;
+            --gold-dark: #a68832;
+            --cream: #f5f0e8;
+            --cream-light: #faf7f2;
+            --dark: #0a0a08;
+            --dark-card: #141412;
+            --dark-surface: #171714;
+            --dark-border: #272722;
+            --text-muted: #8a8678;
+            --text-body: #b5ae9e;
+            --emerald: #1a3a2a;
+            --emerald-deep: #0f2a1c;
+            --section-pad: clamp(100px, 12vw, 180px);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--dark);
+            color: var(--text-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--cream);
+            font-weight: 500;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* ─── UTILITY ──────────────────────────────────── */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .gold-text {
+            color: var(--gold);
+        }
+
+        .tracking-luxury {
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 32px auto 0;
+            max-width: 240px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+        }
+
+        .divider-icon {
+            color: var(--gold);
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* ─── ANIMATIONS ──────────────────────────────── */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes gentlePulse {
+
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── NAVBAR ───────────────────────────────────── */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 32px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: slideDown 1s ease forwards;
+        }
+
+        .navbar.scrolled {
+            padding: 16px 48px;
+            background: rgba(10, 10, 8, 0.94);
+            backdrop-filter: blur(24px) saturate(1.2);
+            -webkit-backdrop-filter: blur(24px) saturate(1.2);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .nav-brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--cream);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .nav-brand-tagline {
+            font-size: 9px;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-reserve-btn {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: var(--gold);
+            border: 1px solid var(--gold-dark);
+            padding: 10px 28px;
+            transition: all 0.4s ease;
+        }
+
+        .nav-reserve-btn:hover {
+            background: var(--gold);
+            color: var(--dark);
+            box-shadow: 0 0 30px rgba(201, 168, 76, 0.2);
+        }
+
+        /* Mobile nav toggle */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .nav-toggle span {
+            width: 24px;
+            height: 1.5px;
+            background: var(--cream);
+            transition: all 0.3s ease;
+        }
+
+        /* ─── HERO ─────────────────────────────────────── */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 780px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: -20px;
+            background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&auto=format&fit=crop') center / cover no-repeat;
+            transform: scale(1.15);
+            animation: fadeIn 2.5s ease forwards;
+            filter: saturate(0.8);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg,
+                    rgba(10, 10, 8, 0.55) 0%,
+                    rgba(10, 10, 8, 0.15) 25%,
+                    rgba(10, 10, 8, 0.25) 55%,
+                    rgba(10, 10, 8, 1) 100%),
+                radial-gradient(ellipse at center, transparent 20%, rgba(10, 10, 8, 0.6) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 860px;
+            padding: 0 32px;
+            margin-top: -40px;
+        }
+
+        .hero-subtitle {
+            font-size: 11px;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 36px;
+            font-weight: 400;
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+            opacity: 0;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(56px, 9vw, 110px);
+            font-weight: 400;
+            color: var(--cream);
+            line-height: 1.0;
+            margin-bottom: 32px;
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+            opacity: 0;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            line-height: 1.9;
+            color: var(--text-body);
+            max-width: 500px;
+            margin: 0 auto 56px;
+            font-weight: 300;
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+            opacity: 0;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1s forwards;
+            opacity: 0;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 18px 48px;
+            font-size: 11px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            border: none;
+            cursor: pointer;
+            transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 20px rgba(201, 168, 76, 0.15);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            box-shadow: 0 12px 48px rgba(201, 168, 76, 0.35), 0 0 0 1px rgba(201, 168, 76, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(201, 168, 76, 0.04);
+            color: var(--cream);
+            padding: 18px 48px;
+            font-size: 11px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-weight: 500;
+            font-family: 'Outfit', sans-serif;
+            border: 1px solid rgba(201, 168, 76, 0.25);
+            cursor: pointer;
+            transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(201, 168, 76, 0.08);
+            box-shadow: 0 0 40px rgba(201, 168, 76, 0.1), inset 0 0 20px rgba(201, 168, 76, 0.03);
+            transform: translateY(-3px);
+        }
+
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 2;
+            animation: gentlePulse 3s ease-in-out infinite;
+        }
+
+        .hero-scroll-hint span {
+            font-size: 9px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--gold-dark), transparent);
+        }
+
+        /* ─── ABOUT / PHILOSOPHY ──────────────────────── */
+        .about-section {
+            padding: var(--section-pad) 0;
+            background: var(--dark);
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+        }
+
+        .about-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -16px;
+            left: -16px;
+            right: 16px;
+            bottom: 16px;
+            border: 1px solid var(--gold-dark);
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .about-image {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 560px;
+            object-fit: cover;
+            filter: brightness(0.82) saturate(0.85);
+            transition: filter 0.6s ease;
+        }
+
+        .about-image:hover {
+            filter: brightness(0.9) saturate(1);
+        }
+
+        .about-label {
+            font-size: 11px;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .about-title {
+            font-size: clamp(34px, 4.5vw, 54px);
+            line-height: 1.12;
+            margin-bottom: 36px;
+        }
+
+        .about-title em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .about-text {
+            font-size: 15.5px;
+            line-height: 2;
+            color: var(--text-body);
+            font-weight: 300;
+            margin-bottom: 24px;
+        }
+
+        .about-signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-style: italic;
+            color: var(--gold);
+            margin-top: 36px;
+            opacity: 0.7;
+        }
+
+        /* ─── HIGHLIGHTS / FEATURES ───────────────────── */
+        .highlights-section {
+            padding: 0;
+            background: var(--dark-surface);
+            border-top: 1px solid var(--dark-border);
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+        }
+
+        .highlight-card {
+            padding: 80px 48px;
+            text-align: center;
+            border-right: 1px solid var(--dark-border);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            background: transparent;
+        }
+
+        .highlight-card:last-child {
+            border-right: none;
+        }
+
+        .highlight-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .highlight-card:hover::before {
+            width: 80px;
+        }
+
+        .highlight-card:hover {
+            background: rgba(201, 168, 76, 0.025);
+            box-shadow: inset 0 -1px 40px rgba(201, 168, 76, 0.02);
+        }
+
+        .highlight-icon {
+            font-size: 36px;
+            margin-bottom: 28px;
+            display: block;
+            opacity: 0.85;
+            transition: transform 0.4s ease;
+        }
+
+        .highlight-card:hover .highlight-icon {
+            transform: scale(1.15);
+        }
+
+        .highlight-title {
+            font-size: 26px;
+            margin-bottom: 16px;
+            letter-spacing: 0.02em;
+        }
+
+        .highlight-desc {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-muted);
+            font-weight: 300;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        /* ─── MENU ─────────────────────────────────────── */
+        .menu-section {
+            padding: var(--section-pad) 0;
+            background: var(--dark);
+            position: relative;
+        }
+
+        .menu-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 80px;
+            background: linear-gradient(to bottom, var(--gold-dark), transparent);
+            opacity: 0.3;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+            font-weight: 400;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(38px, 5.5vw, 64px);
+            line-height: 1.08;
+            letter-spacing: 0.01em;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .menu-item {
+            padding: 36px 44px;
+            border-bottom: 1px solid var(--dark-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .menu-item:nth-child(odd) {
+            border-right: 1px solid var(--dark-border);
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(201, 168, 76, 0.03), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .menu-item:hover::before {
+            opacity: 1;
+        }
+
+        .menu-item:hover {
+            transform: translateX(4px);
+        }
+
+        .menu-item-info {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .menu-item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--cream);
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+            letter-spacing: 0.01em;
+        }
+
+        .menu-item:hover .menu-item-name {
+            color: var(--gold-light);
+        }
+
+        .menu-item-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .menu-item-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            color: var(--gold);
+            font-weight: 600;
+            white-space: nowrap;
+            position: relative;
+            z-index: 1;
+            padding-top: 4px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ─── AMBIENCE GALLERY ─────────────────────────── */
+        .ambience-section {
+            padding: var(--section-pad) 0;
+            background: var(--dark-surface);
+            border-top: 1px solid var(--dark-border);
+        }
+
+        .ambience-mosaic {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: 320px 320px;
+            gap: 5px;
+        }
+
+        .ambience-mosaic .mosaic-item {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ambience-mosaic .mosaic-item:nth-child(1) {
+            grid-column: 1 / 3;
+            grid-row: 1 / 3;
+        }
+
+        .ambience-mosaic .mosaic-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                filter 0.8s ease;
+            filter: brightness(0.7) saturate(0.85);
+        }
+
+        .ambience-mosaic .mosaic-item:hover img {
+            transform: scale(1.08);
+            filter: brightness(0.85) saturate(1);
+        }
+
+        .mosaic-item .mosaic-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(13, 13, 13, 0.6), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+        }
+
+        .mosaic-item:hover .mosaic-overlay {
+            opacity: 1;
+        }
+
+        .mosaic-overlay span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: var(--cream);
+            font-weight: 500;
+        }
+
+        /* ─── RESERVATION CTA ──────────────────────────── */
+        .reservation-section {
+            padding: clamp(120px, 14vw, 200px) 0;
+            background: var(--dark);
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .reservation-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(201, 168, 76, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 100%, rgba(26, 58, 42, 0.15) 0%, transparent 60%);
+        }
+
+        .reservation-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .reservation-ornament {
+            font-size: 48px;
+            opacity: 0.5;
+            display: block;
+            margin-bottom: 28px;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold);
+        }
+
+        .reservation-title {
+            font-size: clamp(40px, 6vw, 60px);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .reservation-desc {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-bottom: 44px;
+        }
+
+        .reservation-cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ─── INFO BAR / DETAILS ──────────────────────── */
+        .info-section {
+            padding: 0;
+            background: var(--dark-surface);
+            border-top: 1px solid var(--dark-border);
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 56px 28px;
+            border-right: 1px solid var(--dark-border);
+            transition: background 0.4s ease;
+        }
+
+        .info-item:hover {
+            background: rgba(201, 168, 76, 0.02);
+        }
+
+        .info-item:last-child {
+            border-right: none;
+        }
+
+        .info-item-label {
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+
+        .info-item-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            color: var(--cream);
+            line-height: 1.7;
+        }
+
+        /* ─── FOOTER ───────────────────────────────────── */
+        .footer {
+            padding: 80px 0 48px;
+            background: var(--dark);
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cream);
+            margin-bottom: 8px;
+        }
+
+        .footer-tagline {
+            font-size: 10px;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 32px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .footer-links a {
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            color: var(--text-muted);
+            opacity: 0.5;
+            border-top: 1px solid var(--dark-border);
+            padding-top: 32px;
+        }
+
+        /* ─── RESPONSIVE ───────────────────────────────── */
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .about-image {
+                height: 360px;
+            }
+
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .highlight-card {
+                border-right: none;
+                border-bottom: 1px solid var(--dark-border);
+            }
+
+            .highlight-card:last-child {
+                border-bottom: none;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-item:nth-child(odd) {
+                border-right: none;
+            }
+
+            .ambience-mosaic {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 240px 240px 240px;
+            }
+
+            .ambience-mosaic .mosaic-item:nth-child(1) {
+                grid-column: 1 / 3;
+                grid-row: 1 / 2;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .info-item {
+                border-bottom: 1px solid var(--dark-border);
+            }
+
+            .info-item:nth-child(2) {
+                border-right: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 18px 24px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-brand-name {
+                font-size: 22px;
+            }
+
+            .hero-desc {
+                font-size: 14px;
+            }
+
+            .ambience-mosaic {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .ambience-mosaic .mosaic-item {
+                height: 240px;
+            }
+
+            .ambience-mosaic .mosaic-item:nth-child(1) {
+                grid-column: auto;
+                grid-row: auto;
+                height: 320px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-item {
+                border-right: none;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+
+        /* ─── PRELOADER ─────────────────────────────── */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+        }
+
+        .preloader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--cream);
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+
+        .preloader-line {
+            width: 120px;
+            height: 1px;
+            background: var(--dark-border);
+            position: relative;
+            overflow: hidden;
+            border-radius: 1px;
+        }
+
+        .preloader-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0;
+            background: var(--gold);
+            animation: preloaderFill 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+        }
+
+        @keyframes preloaderFill {
+            to {
+                width: 100%;
+            }
+        }
+
+        /* ─── CUSTOM CURSOR ─────────────────────────── */
+        .cursor-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.15s ease, opacity 0.3s ease;
+            mix-blend-mode: difference;
+            opacity: 0;
+        }
+
+        .cursor-ring {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(201, 168, 76, 0.4);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9997;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                width 0.3s ease, height 0.3s ease,
+                border-color 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .cursor-ring.hovering {
+            width: 56px;
+            height: 56px;
+            border-color: var(--gold);
+        }
+
+        @media (pointer: coarse) {
+
+            .cursor-dot,
+            .cursor-ring {
+                display: none !important;
+            }
+        }
+
+        /* ─── SCROLL PROGRESS BAR ───────────────────── */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+            z-index: 9990;
+            transition: width 0.1s linear;
+        }
+
+        /* ─── NAVBAR HIDE ON SCROLL ─────────────────── */
+        .navbar.nav-hidden {
+            transform: translateY(-100%);
+            box-shadow: none;
+        }
+
+        /* ─── HERO WORD REVEAL ──────────────────────── */
+        .hero-title .word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(30px) rotateX(20deg);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-title .word.revealed {
+            opacity: 1;
+            transform: translateY(0) rotateX(0);
+        }
+
+        /* ─── GALLERY TILT ──────────────────────────── */
+        .mosaic-item {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-style: preserve-3d;
+        }
+
+        /* ─── MAGNETIC BUTTON ───────────────────────── */
+        .btn-primary,
+        .btn-outline,
+        .nav-reserve-btn {
+            will-change: transform;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ─── PRELOADER ──────────────────────────── -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-brand">Ananta</div>
+        <div class="preloader-line"></div>
+    </div>
+
+    <!-- ─── CUSTOM CURSOR ──────────────────────── -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- ─── SCROLL PROGRESS ────────────────────── -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ─── NAVBAR ─────────────────────────────── -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <span class="nav-brand-name">Ananta</span>
+            <span class="nav-brand-tagline">by the hill</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#menu">The Menu</a></li>
+            <li><a href="#ambience">Ambience</a></li>
+            <li><a href="#book" class="nav-reserve-btn">Reserve</a></li>
+        </ul>
+
+        <div class="nav-toggle" id="navToggle" onclick="this.classList.toggle('active')">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- ─── HERO ───────────────────────────────── -->
+    <header class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <p class="hero-subtitle">A Legacy of Exquisite Flavour</p>
+            <h1 class="hero-title">
+                Ananta<br><em>by the Hill</em>
+            </h1>
+            <p class="hero-desc">
+                An elevated fine-dining experience nestled in the breathtaking hilltops of Jharkhand — where authentic
+                cuisine meets timeless elegance.
+            </p>
+            <div class="hero-cta-group">
+                <a href="#book" class="btn-primary">Reserve Your Table</a>
+                <a href="#menu" class="btn-outline">Explore the Menu</a>
+            </div>
+        </div>
+
+        <div class="hero-scroll-hint">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </header>
+
+    <!-- ─── ABOUT / PHILOSOPHY ─────────────────── -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image-wrapper animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=1200&auto=format&fit=crop"
+                        alt="Ananta by the Hill — fine dining interior" class="about-image">
+                </div>
+                <div class="animate-on-scroll">
+                    <p class="about-label">Our Philosophy</p>
+                    <h2 class="about-title">Where Nature Meets <em>Culinary Mastery</em></h2>
+                    <p class="about-text">
+                        Perched atop the scenic hills of Jharkhand, Ananta is more than a restaurant — it is a sanctuary
+                        for the senses. Every dish tells a story of heritage, crafted from locally sourced ingredients
+                        and centuries-old recipes reimagined with modern finesse.
+                    </p>
+                    <p class="about-text">
+                        Our chefs blend tradition with innovation, honouring the rich culinary legacy of the land while
+                        pushing the boundaries of flavour. Here, dining transcends the ordinary.
+                    </p>
+                    <p class="about-signature">— The Ananta Kitchen</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── HIGHLIGHTS ─────────────────────────── -->
+    <section class="highlights-section">
+        <div class="container">
+            <div class="highlights-grid">
+                <div class="highlight-card animate-on-scroll">
+                    <span class="highlight-icon">🍃</span>
+                    <h3 class="highlight-title">Farm to Table</h3>
+                    <p class="highlight-desc">Locally sourced, organic produce handpicked from the hills of Jharkhand
+                        and the surrounding valleys.</p>
+                </div>
+                <div class="highlight-card animate-on-scroll">
+                    <span class="highlight-icon">🔥</span>
+                    <h3 class="highlight-title">Live Kitchen</h3>
+                    <p class="highlight-desc">Watch our master chefs at work in our open kitchen, where every flame
+                        tells a story of passion and precision.</p>
+                </div>
+                <div class="highlight-card animate-on-scroll">
+                    <span class="highlight-icon">🏔️</span>
+                    <h3 class="highlight-title">Hilltop Views</h3>
+                    <p class="highlight-desc">Dine with panoramic views of the rolling landscapes — a setting as
+                        extraordinary as the food it frames.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── MENU ───────────────────────────────── -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">Curated for You</span>
+                <h2 class="section-title">Signature Dishes</h2>
+                <div class="divider">
+                    <span class="divider-icon">✦</span>
+                </div>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Smoked Pahari Kebab</div>
+                        <div class="menu-item-desc">Locally sourced spices, slow-roasted over an open flame with
+                            aromatic wood smoke.</div>
+                    </div>
+                    <div class="menu-item-price">₹450</div>
+                </div>
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Wild Mushroom Risotto</div>
+                        <div class="menu-item-desc">Creamy arborio rice with fresh herbs and imported truffle oil.</div>
+                    </div>
+                    <div class="menu-item-price">₹520</div>
+                </div>
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Hilltop Dum Biryani</div>
+                        <div class="menu-item-desc">Aromatic basmati cooked in traditional sealed clay pots over slow
+                            charcoal heat.</div>
+                    </div>
+                    <div class="menu-item-price">₹650</div>
+                </div>
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Signature Dark Chocolate Tart</div>
+                        <div class="menu-item-desc">Rich cocoa crust paired with wild berry compote and gold-leaf
+                            garnish.</div>
+                    </div>
+                    <div class="menu-item-price">₹380</div>
+                </div>
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Tandoori Jhinga Platter</div>
+                        <div class="menu-item-desc">Jumbo prawns marinated in saffron yogurt, grilled to smoky
+                            perfection.</div>
+                    </div>
+                    <div class="menu-item-price">₹780</div>
+                </div>
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Saffron Panna Cotta</div>
+                        <div class="menu-item-desc">Delicate Italian custard infused with Kashmiri saffron and rose
+                            petals.</div>
+                    </div>
+                    <div class="menu-item-price">₹420</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── AMBIENCE ───────────────────────────── -->
+    <section class="ambience-section" id="ambience">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">The Experience</span>
+                <h2 class="section-title">Our Atmosphere</h2>
+                <div class="divider">
+                    <span class="divider-icon">✦</span>
+                </div>
+            </div>
+
+            <div class="ambience-mosaic">
+                <div class="mosaic-item">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop"
+                        alt="Ananta main dining hall">
+                    <div class="mosaic-overlay"><span>The Grand Hall</span></div>
+                </div>
+                <div class="mosaic-item">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=600&auto=format&fit=crop"
+                        alt="Intimate table setting">
+                    <div class="mosaic-overlay"><span>Private Dining</span></div>
+                </div>
+                <div class="mosaic-item">
+                    <img src="https://images.unsplash.com/photo-1540914124281-342587941389?q=80&w=600&auto=format&fit=crop"
+                        alt="Cocktail bar">
+                    <div class="mosaic-overlay"><span>The Bar</span></div>
+                </div>
+                <div class="mosaic-item">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=600&auto=format&fit=crop"
+                        alt="Outdoor terrace dining">
+                    <div class="mosaic-overlay"><span>Terrace Dining</span></div>
+                </div>
+                <div class="mosaic-item">
+                    <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=600&auto=format&fit=crop"
+                        alt="Chef's kitchen">
+                    <div class="mosaic-overlay"><span>Chef's Table</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── RESERVATION CTA ────────────────────── -->
+    <section class="reservation-section" id="book">
+        <div class="reservation-content animate-on-scroll">
+            <span class="reservation-ornament">❦</span>
+            <h2 class="reservation-title">Your Table Awaits</h2>
+            <p class="reservation-desc">
+                Secure an unforgettable evening of culinary excellence at the hilltop. We recommend reserving in advance
+                for the finest experience.
+            </p>
+            <div class="reservation-cta-group">
+                <a href="https://wa.me/YOUR_PHONE_NUMBER" class="btn-primary">Book via WhatsApp</a>
+                <a href="tel:+919876543210" class="btn-outline">Call Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── INFO BAR ───────────────────────────── -->
+    <section class="info-section">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-item-label">Location</div>
+                    <div class="info-item-value">Scenic Hilltop Estate<br>Jharkhand, India</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-label">Hours</div>
+                    <div class="info-item-value">Monday — Sunday<br>12:00 PM – 11:30 PM</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-label">Contact</div>
+                    <div class="info-item-value">+91 98765 43210<br>reservations@anantabythehill.com</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-label">Dress Code</div>
+                    <div class="info-item-value">Smart Casual<br>Evening Elegance Preferred</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ─────────────────────────────── -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-brand">Ananta</div>
+            <div class="footer-tagline">by the hill · jharkhand</div>
+
+            <ul class="footer-links">
+                <li><a href="#about">Our Story</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#ambience">Ambience</a></li>
+                <li><a href="#book">Reservations</a></li>
+            </ul>
+
+            <p class="footer-copy">&copy; 2026 Ananta by the Hill. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ─── SCRIPTS ────────────────────────────── -->
+    <script>
+        (() => {
+            /* ═══ PRELOADER ═══ */
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    preloader.classList.add('hide');
+                    document.body.style.overflow = '';
+                    revealHeroWords();
+                }, 2200);
+            });
+            document.body.style.overflow = 'hidden';
+
+            /* ═══ CUSTOM CURSOR (desktop only) ═══ */
+            const dot = document.getElementById('cursorDot');
+            const ring = document.getElementById('cursorRing');
+            let mouseX = 0, mouseY = 0;
+            let ringX = 0, ringY = 0;
+            const isTouch = matchMedia('(pointer: coarse)').matches;
+
+            if (!isTouch) {
+                document.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                    dot.style.opacity = '1';
+                    ring.style.opacity = '1';
+                    dot.style.left = mouseX - 4 + 'px';
+                    dot.style.top = mouseY - 4 + 'px';
+                });
+
+                // Smooth ring follow
+                function animateRing() {
+                    ringX += (mouseX - ringX) * 0.12;
+                    ringY += (mouseY - ringY) * 0.12;
+                    ring.style.left = ringX - 18 + 'px';
+                    ring.style.top = ringY - 18 + 'px';
+                    requestAnimationFrame(animateRing);
+                }
+                animateRing();
+
+                // Hover expansion on interactive elements
+                const hoverTargets = document.querySelectorAll('a, button, .mosaic-item, .menu-item, .highlight-card');
+                hoverTargets.forEach(el => {
+                    el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+                    el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+                });
+
+                // Hide cursor when leaving window
+                document.addEventListener('mouseleave', () => {
+                    dot.style.opacity = '0';
+                    ring.style.opacity = '0';
+                });
+            }
+
+            /* ═══ MAGNETIC BUTTONS ═══ */
+            const magneticBtns = document.querySelectorAll('.btn-primary, .btn-outline, .nav-reserve-btn');
+            magneticBtns.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translate(0, 0)';
+                });
+            });
+
+            /* ═══ NAVBAR — scroll + auto-hide ═══ */
+            const navbar = document.getElementById('navbar');
+            let lastScrollY = 0;
+            let ticking = false;
+
+            function updateNavbar() {
+                const sy = window.scrollY;
+                navbar.classList.toggle('scrolled', sy > 80);
+
+                if (sy > 400) {
+                    navbar.classList.toggle('nav-hidden', sy > lastScrollY && sy - lastScrollY > 5);
+                } else {
+                    navbar.classList.remove('nav-hidden');
+                }
+                lastScrollY = sy;
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) { requestAnimationFrame(updateNavbar); ticking = true; }
+            });
+
+            /* ═══ SCROLL PROGRESS BAR ═══ */
+            const progressBar = document.getElementById('scrollProgress');
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = (scrollTop / docHeight) * 100;
+                progressBar.style.width = progress + '%';
+            });
+
+            /* ═══ SCROLL REVEAL (IntersectionObserver) ═══ */
+            const animateElements = document.querySelectorAll('.animate-on-scroll');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        // Stagger siblings in same parent
+                        const parent = entry.target.parentElement;
+                        const siblings = parent.querySelectorAll('.animate-on-scroll');
+                        let idx = 0;
+                        siblings.forEach(sib => {
+                            if (sib === entry.target || (sib.getBoundingClientRect().top < window.innerHeight)) {
+                                setTimeout(() => sib.classList.add('visible'), idx * 120);
+                                observer.unobserve(sib);
+                                idx++;
+                            }
+                        });
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -60px 0px'
+            });
+            animateElements.forEach(el => observer.observe(el));
+
+            /* ═══ HERO PARALLAX ═══ */
+            const heroBg = document.querySelector('.hero-bg');
+            const heroOverlay = document.querySelector('.hero-overlay');
+            window.addEventListener('scroll', () => {
+                const sy = window.scrollY;
+                if (sy < window.innerHeight) {
+                    heroBg.style.transform = `scale(1.15) translateY(${sy * 0.35}px)`;
+                    // Subtle fade out hero content on scroll
+                    const heroContent = document.querySelector('.hero-content');
+                    const opacity = 1 - (sy / (window.innerHeight * 0.7));
+                    heroContent.style.opacity = Math.max(0, opacity);
+                    heroContent.style.transform = `translateY(${sy * 0.15}px)`;
+                }
+            });
+
+            /* ═══ HERO WORD-BY-WORD REVEAL ═══ */
+            function revealHeroWords() {
+                const title = document.querySelector('.hero-title');
+                if (!title || title.dataset.split) return;
+                title.dataset.split = 'true';
+
+                // Remove the fadeInUp animation since we do word-by-word now
+                title.style.animation = 'none';
+                title.style.opacity = '1';
+
+                const html = title.innerHTML;
+                // Wrap each text word in a span, preserve HTML tags like <br> and <em>
+                const wrapped = html.replace(/(<[^>]+>)|([^\s<]+)/g, (match, tag, word) => {
+                    if (tag) return tag;
+                    return `<span class="word">${word}</span> `;
+                });
+                title.innerHTML = wrapped;
+
+                const words = title.querySelectorAll('.word');
+                words.forEach((word, i) => {
+                    setTimeout(() => word.classList.add('revealed'), 100 + i * 80);
+                });
+            }
+
+            /* ═══ GALLERY 3D TILT ═══ */
+            const mosaicItems = document.querySelectorAll('.mosaic-item');
+            mosaicItems.forEach(item => {
+                item.addEventListener('mousemove', (e) => {
+                    const rect = item.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    item.style.transform = `perspective(600px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) scale(1.02)`;
+                });
+                item.addEventListener('mouseleave', () => {
+                    item.style.transform = 'perspective(600px) rotateY(0) rotateX(0) scale(1)';
+                });
+            });
+
+            /* ═══ SMOOTH ANCHOR SCROLLING ═══ */
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', (e) => {
+                    const target = document.querySelector(anchor.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        const offset = navbar.offsetHeight + 20;
+                        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                        window.scrollTo({ top, behavior: 'smooth' });
+                    }
+                });
+            });
+
+        })();
+    </script>
+
+</body>
+
+</html>
